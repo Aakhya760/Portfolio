@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Aakhya Pathak · Data Analyst (v3.0 · Olive 3D)</title>
+    <!-- Bootstrap, Font Awesome, AOS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background-color: #1f2c1a;
+            color: #f5f5dc;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary: #b1b45a;
+            --primary-glow: #b1b45acc;
+            --dark-bg: #2d3a28;
+            --card-bg: #3a4a33;
+            --card-hover: #4c6040;
+            --border-accent: #686e4d;
+            --soft-olive: #d4d79e;
+            --shadow-3d: 0 10px 20px -5px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.7), inset 0 -3px 0 #3f4a2d;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-8px) scale(1.01); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+        .float-effect {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .navbar, .chat-toggle-btn, .profile-pic-wrapper, .btn, .skill-item, .project-card, .cert-card, .extra-card, .contact-info>div, form>div {
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+        }
+        .project-card:hover, .cert-card:hover, .extra-card:hover, .profile-pic-wrapper:hover, .btn:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 28px -10px rgba(177, 180, 90, 0.5), inset 0 -3px 0 #4f5e41;
+        }
+
+        .navbar {
+            background: rgba(45, 58, 40, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 2px solid #7a8442;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.6), inset 0 -2px 0 #5e6b3d;
+        }
+
+        .navbar-brand, .nav-link {
+            color: #eeeedd !important;
+            font-weight: 600;
+            text-shadow: 0 2px 2px black;
+        }
+        .nav-link:hover {
+            color: #f5f5aa !important;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .hero {
+            background: radial-gradient(circle at 70% 40%, #3e5330 0%, #1c281c 100%);
+            position: relative;
+            padding: 150px 0 100px;
+            overflow: hidden;
+            border-bottom: 2px solid #6e7844;
+            box-shadow: inset 0 -8px 12px rgba(0,0,0,0.6);
+        }
+
+        .hero::after {
+            content: "📊📈📉☁️";
+            font-size: 160px;
+            position: absolute;
+            right: -20px;
+            bottom: -40px;
+            opacity: 0.06;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: rotate(-6deg);
+            color: #b8c480;
+        }
+
+        .hero-overlay-chart {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" opacity="0.18"><path d="M0 80 L30 50 L60 70 L90 30 L120 60 L150 20 L180 40 L200 10" stroke="%23b1b45a" stroke-width="2.5" fill="none"/><circle cx="30" cy="50" r="3.5" fill="%23b1b45a"/><circle cx="90" cy="30" r="3.5" fill="%23b1b45a"/><circle cx="150" cy="20" r="3.5" fill="%23b1b45a"/><circle cx="180" cy="40" r="3.5" fill="%23b1b45a"/></svg>') repeat;
+            background-size: 280px 140px;
+            opacity: 0.35;
+        }
+
+        /* Profile pic styles */
+        .profile-pic-wrapper {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #3a4a33, #2d3a28);
+            padding: 0;
+            box-shadow: 0 20px 34px #000000cc;
+            border: none;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #2b4020;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: 600;
+            color: #eaecb3;
+            overflow: hidden;
+            border: none;
+            box-shadow: inset 0 0 30px #00000080;
+        }
+        
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            display: block;
+            transition: 0.4s;
+            border: none;
+        }
+        .profile-pic img:hover {
+            transform: scale(1.07);
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .data-quote {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #f0f0d0;
+            text-shadow: 2px 2px 0 #1e2a16, 4px 4px 10px black;
+            margin: 20px 0 15px;
+            letter-spacing: 1.5px;
+            background: rgba(111, 124, 66, 0.25);
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 60px;
+            backdrop-filter: blur(6px);
+            border: 1.8px solid #b3b86b;
+            max-width: 1000px;
+            box-shadow: 0 12px 18px #00000070, inset 0 -3px 0 #4e5c39;
+        }
+        .data-quote i {
+            color: #dbe07a;
+            text-shadow: 0 0 8px olive;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5ffcf, #ced48c, #e6ed97);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 4px 6px 12px black;
+            margin-top: 6px;
+        }
+
+        .btn-custom {
+            background: #b1b45a;
+            border: none;
+            color: #0a0f07;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            transition: 0.25s;
+            box-shadow: 0 12px 0 #4e5a32, 0 12px 18px black;
+            border-bottom: 3px solid #eef09c;
+            text-transform: uppercase;
+        }
+        .btn-custom:hover {
+            background: #cfd483;
+            color: #0a0f07;
+            transform: translateY(-6px);
+            box-shadow: 0 18px 0 #4e5a32, 0 18px 26px black;
+        }
+        .btn-outline-resume {
+            border-radius: 40px;
+            padding: 12px 28px;
+            border: 2px solid #b1b45a;
+            color: #fefee6;
+            background: rgba(75, 83, 43, 0.4);
+            transition: 0.25s;
+            font-weight: 600;
+            box-shadow: 0 8px 0 #3f482a, 0 6px 14px black;
+            backdrop-filter: blur(4px);
+        }
+        .btn-outline-resume:hover {
+            background: #b1b45a;
+            color: #0e1b0e;
+            border-color: #ffffaa;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #3f482a, 0 12px 24px black;
+        }
+
+        .section {
+            padding: 80px 0;
+            scroll-margin-top: 70px;
+        }
+        .section:nth-child(even) { background-color: #263322; }
+        .section:nth-child(odd) { background-color: #1f2a1f; }
+
+        h2 {
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+            color: #f2f2cf;
+            text-shadow: 3px 3px 0 #2f3a26, 5px 5px 12px black;
+        }
+        h2 i { color: #ced484; margin-right: 14px; text-shadow: 2px 2px 0 #3a4622; }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 6px;
+            background: linear-gradient(90deg, #b1b45a, #e0e68c, #949a4d);
+            border-radius: 6px;
+            box-shadow: 0 4px 10px #b1b45a, inset 0 1px 3px #fdffc4;
+        }
+
+        h4 { color: #e6eab3; font-weight: 700; margin-bottom: 20px; text-shadow: 0 2px 2px black; }
+
+        .skill-item {
+            background: #3f5135;
+            padding: 10px 24px;
+            margin: 6px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #fafad2;
+            display: inline-block;
+            border: 1px solid #848c55;
+            transition: 0.25s;
+            box-shadow: 0 8px 0 #25301e, 0 6px 12px black;
+        }
+        .skill-item:hover {
+            background: #b1b45a;
+            color: #0a0f07;
+            border-color: #f6ffb3;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 0 #25301e, 0 12px 18px black;
+        }
+
+        .project-card, .cert-card, .extra-card {
+            border-radius: 30px;
+            padding: 0;
+            border: 2px solid #6a7045;
+            transition: 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+            height: 100%;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 18px 0 #334029, 0 22px 28px #000000d0, inset 0 -4px 0 #3b452b;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay, normal;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card::before, .cert-card::before, .extra-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(40, 55, 30, 0.78);
+            backdrop-filter: blur(3px);
+            transition: 0.3s;
+            z-index: 1;
+            border-radius: 28px;
+        }
+
+        .project-card:hover::before, .cert-card:hover::before, .extra-card:hover::before {
+            background: rgba(55, 75, 38, 0.65);
+            backdrop-filter: blur(4px);
+        }
+
+        .project-card:hover, .cert-card:hover, .extra-card:hover {
+            border: 2px solid #d3db7a;
+            transform: translateY(-14px) scale(1.01);
+            box-shadow: 0 24px 0 #334029, 0 32px 40px black;
+        }
+
+        .card-body {
+            position: relative;
+            z-index: 2;
+            padding: 28px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-link-btn {
+            background: rgba(53, 63, 38, 0.8);
+            border: 1.8px solid #b1b45a;
+            color: #ffffe0;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: 0.2s;
+            margin-right: 8px;
+            display: inline-block;
+            margin-bottom: 5px;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 0 #2a3422, 0 4px 12px black;
+        }
+        .project-link-btn i { margin-right: 4px; color: #e5e99e; }
+        .project-link-btn:hover {
+            background: #b1b45a;
+            color: #0e1b0e;
+            border-color: #fffeca;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #2a3422, 0 8px 18px black;
+        }
+        .project-link-btn:hover i { color: #1e2e12; }
+
+        .list-group-item {
+            background: transparent;
+            color: #ebecc2;
+            border-bottom: 1px solid #6f7a4a;
+            padding-left: 0;
+        }
+
+        .training-card {
+            background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center 30%;
+            border-left: 12px solid #b1b45a !important;
+            box-shadow: 0 20px 0 #3a4530, 0 24px 32px black;
+            border-radius: 32px;
+        }
+        .training-card .overlay-content {
+            background: rgba(50, 65, 40, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 1.8rem;
+            border-radius: 28px;
+            border: 1px solid #b6bc6e;
+        }
+
+        .contact-info a, .contact-info li { color: #ffffd6; text-decoration: none; font-weight: 500; }
+        .contact-info a:hover { color: #edf2a5; text-shadow: 0 0 10px #b1b45a; }
+
+        .form-control {
+            background: #384d32;
+            border: 2px solid #6f7849;
+            color: #fefee2;
+            border-radius: 24px;
+            padding: 14px 20px;
+            box-shadow: inset 0 6px 8px #00000050, 0 6px 0 #37432b;
+        }
+        .form-control:focus {
+            background: #445f3a;
+            border-color: #ced484;
+            box-shadow: inset 0 6px 8px black, 0 8px 0 #37432b, 0 0 0 0.25rem #b1b45a60;
+            color: #fffff0;
+        }
+
+        /* Chat styles */
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #b1b45a, #5a6a37);
+            border: 3px solid #eef09c;
+            color: #0a0f07;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 16px 0 #38432a, 0 12px 24px black;
+            z-index: 9999;
+            cursor: pointer;
+        }
+        .chat-toggle-btn:hover { transform: scale(1.12) translateY(-6px); background: #cfd48a; box-shadow: 0 20px 0 #38432a, 0 18px 32px black; }
+
+        .chatbot-panel {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 380px;
+            max-width: 90vw;
+            background: #2f402b;
+            border: 2px solid #b1b45a;
+            border-radius: 38px;
+            box-shadow: 0 20px 0 #2d382a, 0 26px 38px black;
+            backdrop-filter: blur(12px);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            color: #fffae6;
+        }
+        .chatbot-header {
+            background: #3a4e33;
+            padding: 18px 24px;
+            border-bottom: 2px solid #b1b45a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chatbot-header span { font-weight: 800; color: #fbffc7; font-size: 1.3rem; text-shadow: 0 2px 0 #1c2a13; }
+        .chatbot-header span i { color: #dbe07a; margin-right: 10px; }
+        .close-chat { background: none; border: none; color: #fffdcc; font-size: 28px; cursor: pointer; text-shadow: 0 2px 0 #2a2a1a; }
+        .close-chat:hover { color: white; text-shadow: 0 0 15px olive; }
+        .chatbot-messages { padding: 24px; height: 300px; overflow-y: auto; background: #2f402b; display: flex; flex-direction: column; gap: 12px; }
+        .message { max-width: 80%; padding: 12px 18px; border-radius: 22px; font-size: 0.95rem; }
+        .bot-message { background: #475f40; align-self: flex-start; border-bottom-left-radius: 6px; color: #ffffdd; border: 1px solid #a0a85c; }
+        .user-message { background: #5e6e3e; align-self: flex-end; border-bottom-right-radius: 6px; color: #ffffff; border: 1px solid #cfd67a; }
+        .chatbot-input-area { display: flex; padding: 18px; background: #2c4026; border-top: 2px solid #828c55; gap: 10px; }
+        .chatbot-input-area input { flex: 1; background: #3b5538; border: 2px solid #8a945a; border-radius: 60px; padding: 12px 20px; color: #fffacd; box-shadow: inset 0 4px 8px black; }
+        .chatbot-input-area button { background: #b1b45a; border: none; border-radius: 60px; width: 54px; height: 54px; color: #0e1e0e; font-size: 22px; box-shadow: 0 8px 0 #475233, 0 6px 14px black; }
+
+        /* Suggestion Box Styles - NEW */
+        .suggestion-toggle-btn {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #5a6a37, #b1b45a);
+            border: 3px solid #eef09c;
+            color: #0a0f07;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 16px 0 #38432a, 0 12px 24px black;
+            z-index: 9998;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+        }
+        .suggestion-toggle-btn:hover {
+            transform: scale(1.12) translateY(-6px);
+            background: #cfd48a;
+            box-shadow: 0 20px 0 #38432a, 0 18px 32px black;
+        }
+
+        .suggestion-panel {
+            position: fixed;
+            bottom: 210px;
+            right: 30px;
+            width: 350px;
+            max-width: 90vw;
+            background: #2f402b;
+            border: 2px solid #b1b45a;
+            border-radius: 38px;
+            box-shadow: 0 20px 0 #2d382a, 0 26px 38px black;
+            backdrop-filter: blur(12px);
+            z-index: 10001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            color: #fffae6;
+        }
+
+        .suggestion-header {
+            background: #3a4e33;
+            padding: 18px 24px;
+            border-bottom: 2px solid #b1b45a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .suggestion-header span { 
+            font-weight: 800; 
+            color: #fbffc7; 
+            font-size: 1.3rem; 
+            text-shadow: 0 2px 0 #1c2a13; 
+        }
+        .suggestion-header span i { 
+            color: #dbe07a; 
+            margin-right: 10px; 
+        }
+        .close-suggestion { 
+            background: none; 
+            border: none; 
+            color: #fffdcc; 
+            font-size: 28px; 
+            cursor: pointer; 
+            text-shadow: 0 2px 0 #2a2a1a; 
+        }
+        .close-suggestion:hover { 
+            color: white; 
+            text-shadow: 0 0 15px olive; 
+        }
+
+        .suggestion-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .suggestion-body textarea {
+            background: #3b5538;
+            border: 2px solid #8a945a;
+            border-radius: 24px;
+            padding: 15px;
+            color: #fffacd;
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: inset 0 4px 8px black;
+        }
+        .suggestion-body textarea:focus {
+            outline: none;
+            border-color: #ced484;
+            background: #445f3a;
+        }
+
+        .suggestion-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 0 24px 24px;
+        }
+        .suggestion-footer button {
+            background: #b1b45a;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-weight: 600;
+            color: #0a0f07;
+            box-shadow: 0 6px 0 #475233, 0 4px 12px black;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .suggestion-footer button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #475233, 0 8px 18px black;
+            background: #cfd48a;
+        }
+        .suggestion-footer .cancel-btn {
+            background: #5a6a37;
+            color: #fbffc7;
+        }
+        .suggestion-footer .cancel-btn:hover {
+            background: #6f8243;
+        }
+
+        footer { background: #1d2a1d; border-top: 3px solid #6c7848; color: #d6dbaa; text-shadow: 0 1px 2px black; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 576px) {
+            .profile-pic-wrapper { width: 240px; height: 240px; }
+            .hero h1 { font-size: 2.4rem; }
+            .data-quote { font-size: 1.1rem; padding: 12px 18px; }
+            .chat-toggle-btn { width: 60px; height: 60px; font-size: 28px; bottom: 20px; right: 20px; }
+            .suggestion-toggle-btn { width: 60px; height: 60px; font-size: 28px; bottom: 100px; right: 20px; }
+            .chatbot-panel { bottom: 100px; right: 20px; width: 320px; }
+            .suggestion-panel { bottom: 190px; right: 20px; width: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SUGGESTION BOX - NEW FEATURE -->
+    <div class="suggestion-toggle-btn" id="suggestionToggleBtn" title="Share your feedback">
+        <i class="fas fa-lightbulb"></i>
+    </div>
+    
+    <div id="suggestionPanel" class="suggestion-panel">
+        <div class="suggestion-header">
+            <span><i class="fas fa-pencil-alt"></i> Suggestion Box</span>
+            <button class="close-suggestion" id="closeSuggestionBtn"><i class="fas fa-times-circle"></i></button>
+        </div>
+        <div class="suggestion-body">
+            <textarea id="suggestionText" placeholder="Share your feedback, suggestions, or ideas..."></textarea>
+            <small style="color: #d4d79e;"><i class="fas fa-seedling me-1"></i> Your suggestions help me grow!</small>
+        </div>
+        <div class="suggestion-footer">
+            <button class="cancel-btn" id="cancelSuggestionBtn">Cancel</button>
+            <button id="submitSuggestionBtn"><i class="fas fa-paper-plane me-2"></i>Submit</button>
+        </div>
+    </div>
+
+    <!-- CHAT TOGGLE + PANEL -->
+    <div class="chat-toggle-btn" id="chatToggleBtn">
+        <i class="fas fa-robot"></i>
+    </div>
+    <div id="chatbotPanel" class="chatbot-panel">
+        <div class="chatbot-header">
+            <span><i class="fas fa-chart-pie"></i> DataBot · Olive</span>
+            <button class="close-chat" id="closeChatBtn"><i class="fas fa-times-circle"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                <i class="fas fa-robot me-2"></i>Hello! Ask me about Aakhya's projects, Dracon club, rainfall prediction, skills, or certificates!
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+            <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#hero"><i class="fas fa-chart-line me-2" style="color: #ced484;"></i>Aakhya Pathak · Olive 3D</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#training">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#extra">Extra</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="hero-overlay-chart"></div>
+        <div class="container position-relative text-center">
+            <div data-aos="fade-down" class="profile-pic-wrapper float-effect">
+                <div class="profile-pic">
+                    <img src="https://image2url.com/r2/default/images/1771179089277-5a9b8b55-b6cc-46d4-98a0-1d2df45eea00.png" alt="Aakhya Pathak profile">
+                </div>
+            </div>
+            <div data-aos="fade-up" class="data-quote">
+                <i class="fas fa-quote-left me-2"></i> You can have data without information, but you cannot have information without data. <i class="fas fa-quote-right ms-2"></i>
+            </div>
+            <h1 data-aos="fade-up" class="mt-3">Aakhya Pathak</h1>
+            <p data-aos="fade-up" data-aos-delay="150" class="lead">Data Analyst · ML Enthusiast · 3rd Year CSE</p>
+            <div data-aos="fade-up" data-aos-delay="250" class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="#contact" class="btn btn-custom mt-2"><i class="fas fa-paper-plane me-2"></i>Connect</a>
+                <a href="#" id="chatFromHero" class="btn btn-outline-resume mt-2"><i class="fas fa-robot me-2"></i>Chat with me</a>
+                <a href="https://docs.google.com/document/d/1zpZnHQt_ih66blaQIG3jDNSbBZmd4JDW/edit?usp=drive_link&ouid=112421001635323141560&rtpof=true&sd=true" target="_blank" class="btn btn-outline-resume mt-2"><i class="fas fa-download me-2"></i>Download Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-user-alt"></i> About Me</h2>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <p data-aos="fade-up" class="lead fs-4" style="color: #eff1c2;">I'm a 3rd-year B.Tech CSE student at LPU, passionate about turning raw data into meaningful decisions. Proficient in Python, SQL, Power BI, and machine learning. I believe in clean analytics and human-centric design. Quick learner, team player, and data storyteller. Also an active volunteer at Dracon Club – organising online gaming events.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-university"></i> Education</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="list-group list-group-flush bg-transparent" data-aos="fade-right">
+                        <div class="list-group-item bg-transparent text-white border-secondary">
+                            <i class="fas fa-check-circle text-info me-2" style="color:#b1b45a !important;"></i> 
+                            <strong>B.Tech – Computer Science</strong> · Lovely Professional University, Punjab<br>
+                            <span style="color:#dae07e;">CGPA: 7.0</span> (Aug 2023 – Present)
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-secondary">
+                            <i class="fas fa-check-circle text-info me-2" style="color:#b1b45a !important;"></i> 
+                            <strong>Intermediate (XII)</strong> · Kendriya Vidyalaya No.1, Kanpur<br>
+                            <span style="color:#dae07e;">83%</span> (2022 – 2023)
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-secondary">
+                            <i class="fas fa-check-circle text-info me-2" style="color:#b1b45a !important;"></i> 
+                            <strong>Matriculation (X)</strong> · Kendriya Vidyalaya No.1, Kanpur<br>
+                            <span style="color:#dae07e;">91%</span> (2020 – 2021)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINING SECTION -->
+    <section id="training" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-laptop-code"></i> Training</h2>
+            <div class="row">
+                <div class="col-md-8 col-lg-6 mx-auto" data-aos="fade-up">
+                    <div class="training-card p-0" style="border-radius: 32px; overflow: hidden; background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center;">
+                        <div class="overlay-content">
+                            <h4 class="text-info mb-3" style="color:#f5ffb2 !important;"><i class="fas fa-database me-2"></i>CSE Pathshala (EdTech)</h4>
+                            <p class="mb-2"><i class="fas fa-calendar-alt me-2"></i> June 2024 – July 2024</p>
+                            <p>Intensive DSA with Python · 100+ problems · optimized thinking & algorithms.</p>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1HmviRNtY9FGuVcPUHgxUb5nurkt7IrCk/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-certificate"></i> Training Certificate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-tools"></i> Technical Arsenal</h2>
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h4><i class="fas fa-code me-2"></i>Languages & Query</h4>
+                    <div>
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">Java</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">C</span>
+                        <span class="skill-item">SQL</span>
+                    </div>
+                    <h4 class="mt-4"><i class="fas fa-chart-bar me-2"></i>Data & Analytics</h4>
+                    <div>
+                        <span class="skill-item">Pandas</span>
+                        <span class="skill-item">NumPy</span>
+                        <span class="skill-item">Matplotlib</span>
+                        <span class="skill-item">Seaborn</span>
+                        <span class="skill-item">Scikit-Learn</span>
+                        <span class="skill-item">Power BI</span>
+                        <span class="skill-item">Tableau</span>
+                        <span class="skill-item">DAX</span>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h4><i class="fas fa-wrench me-2"></i>Frameworks & Tools</h4>
+                    <div>
+                        <span class="skill-item">MySQL</span>
+                        <span class="skill-item">WordPress</span>
+                        <span class="skill-item">Elementor</span>
+                        <span class="skill-item">Canva</span>
+                        <span class="skill-item">Flask</span>
+                        <span class="skill-item">Power Query</span>
+                        <span class="skill-item">Jupyter</span>
+                    </div>
+                    <h4 class="mt-4"><i class="fas fa-brain me-2"></i>Soft Skills</h4>
+                    <div>
+                        <span class="skill-item">Problem-Solving</span>
+                        <span class="skill-item">Communication</span>
+                        <span class="skill-item">Teamwork</span>
+                        <span class="skill-item">Adaptability</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-project-diagram"></i> Featured Projects</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <div class="display-6 text-info mb-3"><i class="fas fa-chart-pie" style="color:#dbe07a;"></i></div>
+                            <h5 class="card-title">Power BI · Sales Dashboard</h5>
+                            <p class="card-text">Interactive executive dashboard with DAX, forecasting, and geo-mapping. Improved KPI tracking by 30%.</p>
+                            <small class="text-secondary-emphasis">Nov 2024</small>
+                            <div class="mt-3 d-flex flex-wrap">
+                                <a href="https://app.powerbi.com/view?r=eyJrIjoiNDZmZjE4NzctNzUzZi00NjQ4LTg2MDYtZWRjMTNjMDhkYzZhIiwidCI6ImUxNGU3M2ViLTUyNTEtNDM4OC04ZDY3LThmOWYyZTJkNWE0NiIsImMiOjEwfQ%3D%3D" target="_blank" class="project-link-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                <a href="https://github.com/Aakhya760/Diabetes-PowerBI--Project-" target="_blank" class="project-link-btn"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <div class="display-6 text-info mb-3"><i class="fas fa-globe" style="color:#dbe07a;"></i></div>
+                            <h5 class="card-title">Zeturn – ROI Agency</h5>
+                            <p class="card-text">WordPress + Elementor build; SEO optimization & lead-generation funnels. Designed brand assets in Canva.</p>
+                            <small class="text-secondary-emphasis">April 2024</small>
+                            <div class="mt-3 d-flex flex-wrap">
+                                <a href="https://github.com/Aakhya760?tab=repositories" target="_blank" class="project-link-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                <a href="https://github.com/Aakhya760?tab=repositories" target="_blank" class="project-link-btn"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=2106&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <div class="display-6 text-info mb-3"><i class="fas fa-robot" style="color:#dbe07a;"></i></div>
+                            <h5 class="card-title">AI Voice Bot · FAQ assistant</h5>
+                            <p class="card-text">NLP chatbot with speech I/O, built with Flask & transformers.</p>
+                            <small class="text-secondary-emphasis">May 2024</small>
+                            <div class="mt-3 d-flex flex-wrap">
+                                <a href="https://github.com/Aakhya760/Chatbot" target="_blank" class="project-link-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                <a href="https://github.com/Aakhya760/Chatbot" target="_blank" class="project-link-btn"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <div class="display-6 text-info mb-3"><i class="fas fa-cloud-rain" style="color:#dbe07a;"></i></div>
+                            <h5 class="card-title">Rainfall Prediction Using ML</h5>
+                            <p class="card-text">Built model to predict rainfall using temperature, humidity, wind speed. Linear Regression, Random Forest.</p>
+                            <div class="mb-2">
+                                <span class="badge bg-dark me-2">Python</span>
+                                <span class="badge bg-dark me-2">Scikit-learn</span>
+                                <span class="badge bg-dark">Jupyter</span>
+                            </div>
+                            <small class="text-info" style="color:#ced484 !important;">May 2025</small>
+                            <div class="mt-3 d-flex flex-wrap">
+                                <a href="https://github.com/Aakhya760/Rainfall-prediction" target="_blank" class="project-link-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                <a href="https://github.com/Aakhya760/Rainfall-prediction" target="_blank" class="project-link-btn"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-certificate"></i> Certifications</h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="flip-left">
+                    <div class="cert-card" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-badge fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Data Analytics Simulation</h5>
+                            <p>Forage · Deloitte</p>
+                            <span class="badge bg-dark">July 2024</span>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1M9cTsYceTLNFp_UwL7eSHTAUAhMlTcMr/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="cert-card" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-cloud fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Cloud Computing</h5>
+                            <p>NPTEL · Elite</p>
+                            <span class="badge bg-dark">April 2024</span>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1SUgkWHBPNlg0hlhU_wuHwEnbkofBMWP2/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+                    <div class="cert-card" style="background-image: url('https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&w=2126&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-database fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>SQL for Data Science</h5>
+                            <p>Great Learning</p>
+                            <span class="badge bg-dark">June 2024</span>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1HmviRNtY9FGuVcPUHgxUb5nurkt7IrCk/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="250">
+                    <div class="cert-card" style="background-image: url('https://images.unsplash.com/photo-1527474305487-b87b222841cc?q=80&w=1974&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-robot fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>ML Specialization</h5>
+                            <p>Stanford Online</p>
+                            <span class="badge bg-dark">2025</span>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1HmviRNtY9FGuVcPUHgxUb5nurkt7IrCk/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="300">
+                    <div class="cert-card" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-chart-line fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Power BI Data Analyst</h5>
+                            <p>Microsoft PL-300</p>
+                            <span class="badge bg-dark">Feb 2025</span>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1HmviRNtY9FGuVcPUHgxUb5nurkt7IrCk/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="350">
+                    <div class="cert-card" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-gamepad fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Event Management</h5>
+                            <p>Dracon Club / LPU</p>
+                            <span class="badge bg-dark">Dec 2024</span>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1HmviRNtY9FGuVcPUHgxUb5nurkt7IrCk/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXTRA SECTION -->
+    <section id="extra" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-users"></i> Extra-Curricular & Volunteering</h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-right">
+                    <div class="extra-card" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-code fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Code-A-Haunt Hackathon</h5>
+                            <p>Finalist.</p>
+                            <small>Nov 2024</small>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1OXCVNbqexpizuY0ERMFG8q0-yqnh86Sr/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="extra-card" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-handshake fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Commit 0.1 Meetup</h5>
+                            <p>Open-source networking.</p>
+                            <small>May 2024</small>
+                            <div class="mt-3">
+                                <a href="https://unstop.com/certificate-preview/07a046ac-7f8a-441d-a409-057c5977d69e?utm_campaign=site-emails&utm_medium=d2c-automated&utm_source=wow-look-at-your-certificate-commit-10" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-left">
+                    <div class="extra-card" style="background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-flag fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>One India Fest</h5>
+                            <p>Volunteer lead.</p>
+                            <small>Sep 2023</small>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1F6IUMGJhbmAl1gDucnTQP58aKTJfHapJ/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="extra-card" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-gamepad fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Dracon Club · Gaming Volunteer</h5>
+                            <p>Organized Valorant, BGMI, CS2 – 3+ tournaments.</p>
+                            <small>Aug 2024 – Present</small>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1Ysxwyl9PUmAcDhrd8vDiGLSe8rTdu-Ju/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="extra-card" style="background-image: url('https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=1964&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-paint-brush fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Tech-Art Fusion Workshop</h5>
+                            <p>Posters for LPU techfest.</p>
+                            <small>Mar 2024</small>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/file/d/1En-uDzdcpnfpmbmaMsCSD_veNVcuV1Cw/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fas fa-link"></i> Credential</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-left" data-aos-delay="200">
+                    <div class="extra-card" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2128&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <i class="fas fa-book-open fa-2x text-info mb-3" style="color:#ced484;"></i>
+                            <h5>Library Volunteer</h5>
+                            <p>Digital cataloging.</p>
+                            <small>Jan 2024</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 data-aos="fade-up"><i class="fas fa-envelope"></i> Get in Touch</h2>
+            <div class="row align-items-start">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <div class="contact-info p-4" style="background: #2a3a28; border-radius: 32px; box-shadow: 0 18px 0 #364130, 0 22px 28px black;">
+                        <h4 style="color:#eef2b0;">Contact Information</h4>
+                        <ul class="list-unstyled mt-4">
+                            <li><i class="fab fa-linkedin me-3 fa-lg" style="color:#ced484;"></i> <a href="https://linkedin.com/in/aakhya-pathak" target="_blank">linkedin.com/in/aakhya-pathak</a></li>
+                            <li><i class="fas fa-envelope me-3 fa-lg" style="color:#ced484;"></i> <a href="mailto:aakhyaapathak@gmail.com">aakhyaapathak@gmail.com</a></li>
+                            <li><i class="fab fa-github me-3 fa-lg" style="color:#ced484;"></i> <a href="https://github.com/Aakhya760" target="_blank">github.com/Aakhya760</a></li>
+                            <li><i class="fas fa-phone-alt me-3 fa-lg" style="color:#ced484;"></i> +91-6283905527</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div style="background: #2a3a28; border-radius: 32px; padding: 34px; box-shadow: 0 18px 0 #364130, 0 22px 28px black;">
+                        <h4 style="color:#eef2b0;"><i class="fas fa-pen-nib me-2"></i>Send a note</h4>
+                        <form>
+                            <div class="mb-3"><input type="text" class="form-control" placeholder="Your Name"></div>
+                            <div class="mb-3"><input type="email" class="form-control" placeholder="Email address"></div>
+                            <div class="mb-3"><textarea class="form-control" rows="4" placeholder="Your message..."></textarea></div>
+                            <button type="submit" class="btn btn-custom w-100"><i class="fas fa-paper-plane me-2"></i>Send</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container text-center py-4">
+            <p class="mb-0">© 2025 Aakhya Pathak · Dracon Club · Olive 3D Edition</p>
+            <small>Kanpur · refined 300px olive glow</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // ---------- CHATBOT ----------
+        const toggleBtn = document.getElementById('chatToggleBtn');
+        const chatPanel = document.getElementById('chatbotPanel');
+        const closeBtn = document.getElementById('closeChatBtn');
+        const heroChatBtn = document.getElementById('chatFromHero');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendChatBtn');
+        const messagesDiv = document.getElementById('chatMessages');
+
+        function openChat() { 
+            chatPanel.style.display = 'flex'; 
+            // Close suggestion if open
+            suggestionPanel.style.display = 'none';
+        }
+        
+        function closeChat() { 
+            chatPanel.style.display = 'none'; 
+        }
+        
+        toggleBtn.addEventListener('click', function(e) { 
+            if (chatPanel.style.display === 'flex') 
+                closeChat(); 
+            else 
+                openChat(); 
+        });
+        
+        closeBtn.addEventListener('click', closeChat);
+        
+        if (heroChatBtn) { 
+            heroChatBtn.addEventListener('click', function(e) { 
+                e.preventDefault(); 
+                openChat(); 
+            }); 
+        }
+
+        function addMessage(sender, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message', sender === 'bot' ? 'bot-message' : 'user-message');
+            if (sender === 'bot') msgDiv.innerHTML = `<i class="fas fa-robot me-2"></i>${text}`;
+            else msgDiv.innerText = text;
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function processUserInput(input) {
+            const lower = input.toLowerCase();
+
+            if (lower.includes('skill') || lower.includes('technical arsenal') || lower.includes('know') || lower.includes('expertise')) {
+                return "⚙️ Aakhya's skills: Python, Java, SQL, Power BI, Tableau, Pandas, NumPy, Scikit-learn, Flask, WordPress, Canva. Also soft skills: Problem-Solving, Communication, Teamwork, Adaptability.";
+            }
+            else if (lower.includes('project') || lower.includes('featured') || lower.includes('built')) {
+                return "📁 Featured projects: Power BI Sales Dashboard, Zeturn ROI agency site, AI Voice FAQ bot, Rainfall Prediction ML (May 2025). Each has live demo & code on GitHub.";
+            }
+            else if (lower.includes('dracon') || lower.includes('club') || lower.includes('gaming') || lower.includes('valorant') || lower.includes('bgmi')) {
+                return "🎮 Aakhya volunteers at Dracon Club (LPU) organizing Valorant, BGMI, CS2 tournaments since Aug 2024. She helps with event coordination.";
+            }
+            else if (lower.includes('rainfall') || lower.includes('prediction') || lower.includes('weather')) {
+                return "☔ Rainfall Prediction ML (May 2025): models include Linear Regression, Random Forest. Features: humidity, temp, wind. Accuracy ~86%. GitHub: /Aakhya760/Rainfall-prediction";
+            }
+            else if (lower.includes('certif') || lower.includes('credential') || lower.includes('course')) {
+                return "🏅 Certifications: Deloitte Data Analytics Simulation, NPTEL Cloud Computing (Elite), SQL for Data Science, Stanford ML, Microsoft PL-300, Event Management (Dracon). All credentials on Google Drive.";
+            }
+            else if (lower.includes('education') || lower.includes('college') || lower.includes('lpu') || lower.includes('cse')) {
+                return "🎓 B.Tech CSE, LPU (CGPA 7.0) · XII: 83% · X: 91% from KV Kanpur.";
+            }
+            else if (lower.includes('contact') || lower.includes('email') || lower.includes('phone') || lower.includes('linkedin') || lower.includes('github')) {
+                return "📬 Email: aakhyaapathak@gmail.com | 📞 +91-6283905527 | LinkedIn & GitHub: /Aakhya760";
+            }
+            else if (lower.includes('training') || lower.includes('cse pathshala')) {
+                return "📘 CSE Pathshala (EdTech) – DSA with Python, 100+ problems, certificate issued July 2024.";
+            }
+            else if (lower.includes('extra') || lower.includes('volunteer') || lower.includes('hackathon')) {
+                return "🌟 Volunteering: Dracon Club, One India Fest, Commit 0.1, Library, Code-A-Haunt finalist, Tech-Art workshop.";
+            }
+            else {
+                return "👩‍💻 I can tell you about Aakhya's skills, projects (Sales, Zeturn, Rainfall ML), Dracon club, certificates, education, training, contact, and volunteering. Try asking: 'projects', 'skills', 'dracon', 'certificates'!";
+            }
+        }
+
+        function handleSend() {
+            const userText = chatInput.value.trim();
+            if (userText === '') return;
+            addMessage('user', userText);
+            const botReply = processUserInput(userText);
+            setTimeout(() => { addMessage('bot', botReply); }, 280);
+            chatInput.value = '';
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        chatInput.addEventListener('keypress', function(e) { if (e.key === 'Enter') { e.preventDefault(); handleSend(); } });
+
+        // ---------- SUGGESTION BOX (NEW) ----------
+        const suggestionToggle = document.getElementById('suggestionToggleBtn');
+        const suggestionPanel = document.getElementById('suggestionPanel');
+        const closeSuggestionBtn = document.getElementById('closeSuggestionBtn');
+        const cancelSuggestionBtn = document.getElementById('cancelSuggestionBtn');
+        const submitSuggestionBtn = document.getElementById('submitSuggestionBtn');
+        const suggestionText = document.getElementById('suggestionText');
+
+        function openSuggestion() {
+            suggestionPanel.style.display = 'flex';
+            // Close chat if open
+            chatPanel.style.display = 'none';
+        }
+        
+        function closeSuggestion() {
+            suggestionPanel.style.display = 'none';
+            suggestionText.value = ''; // Clear text when closing
+        }
+
+        suggestionToggle.addEventListener('click', function(e) {
+            if (suggestionPanel.style.display === 'flex')
+                closeSuggestion();
+            else
+                openSuggestion();
+        });
+
+        closeSuggestionBtn.addEventListener('click', closeSuggestion);
+        cancelSuggestionBtn.addEventListener('click', closeSuggestion);
+
+        submitSuggestionBtn.addEventListener('click', function() {
+            const feedback = suggestionText.value.trim();
+            if (feedback === '') {
+                alert('💡 Please enter your suggestion before submitting.');
+                return;
+            }
+            
+            // Show success message (in real app, you'd send to backend)
+            alert('🌱 Thank you for your valuable suggestion!\n\n"' + feedback + '"');
+            
+            // Clear and close
+            suggestionText.value = '';
+            closeSuggestion();
+        });
+
+        // Close suggestion when clicking outside (optional)
+        window.addEventListener('click', function(e) {
+            if (!suggestionPanel.contains(e.target) && 
+                !suggestionToggle.contains(e.target) && 
+                suggestionPanel.style.display === 'flex') {
+                closeSuggestion();
+            }
+        });
+
+        // Prevent closing when clicking inside suggestion panel
+        suggestionPanel.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // SMOOTH SCROLLING
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "#hero" || href === "" ) { 
+                    e.preventDefault(); 
+                    window.scrollTo({ top: 0, behavior: 'smooth' }); 
+                    return; 
+                }
+                const target = document.querySelector(href);
+                if (target) { 
+                    e.preventDefault(); 
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' }); 
+                }
+            });
+        });
+
+        document.querySelector('.navbar-brand')?.addEventListener('click', function(e){
+            e.preventDefault();
+            window.scrollTo({ top:0, behavior:'smooth' });
+        });
+    </script>  
+</body>
+</html>
